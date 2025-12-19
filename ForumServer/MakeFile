@@ -1,0 +1,29 @@
+#声明目标是虚拟的不是文件名，避免make all 时去查是否存在all文件，如果存在则忽略
+.PHONY: all build run gotool clean help
+
+#声明变量
+BINARY="bluebell"
+
+all: gotool build
+
+build:
+	 set CGO_ENABLED=0&&set GOOS=windows&&set GOARCH=amd64&&go build -o ${BINARY}.exe
+#@表示不输出当前go run./命令
+run:
+	@go run ./
+
+gotool:
+	go fmt ./
+	go vet ./
+
+clean:
+	@if exist $(BINARY) del/f $(BINARY)
+
+#使用make时默认是第一个命令
+help:
+	@echo "make（all) - 格式化go代码并编译生成二进制文件"
+	@echo "make build -编译go代码生成二进制文件"
+	@echo "make run -直接运行go代码"
+	@echo "make gotool -编译go代码生成二进制文件"
+	@echo "make clean -移除二进制文件"
+
